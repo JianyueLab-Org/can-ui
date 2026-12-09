@@ -78,7 +78,7 @@ jobs:
       fail-fast: false
       matrix:
         repo:
-          - JianyueLab/can-web
+          - JianyueLab-Org/can-web
           - JianyueLab-Org/can-dev
           - JianyueLab-Org/can-exam
           - JianyueLab-Org/can-radar
