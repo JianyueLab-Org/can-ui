@@ -1,11 +1,11 @@
 # can-ui
 
 The **Cerulean Aviation Network** design system — one set of tokens, one motion layer and one set
-of Vue primitives, shared by `can-web`, `can-dev`, `can-radar`, `can-exam`, `can-efb` and
-`can-controller`.
+of Vue primitives, shared by `can-web`, `can-dev`, `can-radar`, `can-exam`, `can-efb`,
+`can-controller`, `can-portal`, `can-database`, `can-va` and the `can-docs` theme.
 
-It replaces six byte-identical copies of the same `components/ui/` directory and six ~1,220-line
-copies of the same `globals.css`.
+It replaces byte-identical copies of the same `components/ui/` directory and of the same
+`globals.css` that each site used to carry.
 
 ```bash
 bun install
@@ -79,14 +79,14 @@ import { Button, Card, Sheet, StatCard } from "@jianyuelab-org/can-ui";
 
 ## What is in it
 
-| Group          | Components                                                                                                                     |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Brand          | `Logo` `LogoMark`                                                                                                              |
-| Primitives     | `Icon` `Avatar` `Spinner` `Skeleton` `Button` `Badge` `Card`                                                                   |
-| Forms          | `Input` `Textarea` `Select` `Toggle` `Segmented`                                                                               |
-| Page furniture | `AlertBox` `EmptyState` `PageHeader` `StatCard` `DataTable` `ListGroup` `ListRow`                                              |
-| Surfaces       | `Toolbar` `Dialog` `Sheet` `Drawer` `Popover`                                                                                  |
-| Chrome         | `CanFrame` `AccountMenu` `NoAccess` `SidebarNav` `CommandPalette` `ThemeLangControls` `ThemeToggle` `NetworkMenu` `SiteFooter` |
+| Group          | Components                                                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand          | `Logo` `LogoMark`                                                                                                                                 |
+| Primitives     | `Icon` `Avatar` `Spinner` `Skeleton` `Button` `Badge` `Card`                                                                                      |
+| Forms          | `Input` `Textarea` `Select` `Toggle` `Segmented`                                                                                                  |
+| Page furniture | `AlertBox` `EmptyState` `NotFound` `PageHeader` `StatCard` `DataTable` `ListGroup` `ListRow`                                                      |
+| Surfaces       | `Toolbar` `Dialog` `Sheet` `Drawer` `Popover`                                                                                                     |
+| Chrome         | `CanFrame` `AccountMenu` `NotificationBell` `NoAccess` `SidebarNav` `CommandPalette` `ThemeLangControls` `ThemeToggle` `NetworkMenu` `SiteFooter` |
 
 Plus `ThemeScript.astro` (the no-flash inline script), the motion layer — `useSpring`, `useDrag`,
 `Spring`, `Spring2D`, `project`, `rubberband`, `projectToDetent`, `shouldCommit`,
@@ -182,8 +182,8 @@ A published release runs `.github/workflows/bump-consumers.yml` to open a bump P
 site repo. Registry reads use the workflow's automatic `GITHUB_TOKEN` with `packages: read`.
 Lockfile updates use Bun 1.4.2 with `--lockfile-only --ignore-scripts`.
 
-Cross-repository writes use a GitHub App installed on the selected consumers in both `JianyueLab`
-and `JianyueLab-Org`, with Contents write and Pull requests write permissions. Each job's App token
+Cross-repository writes use a GitHub App installed on the selected consumers in `JianyueLab-Org`,
+with Contents write and Pull requests write permissions. Each job's App token
 is restricted to one consumer and is never passed to package installation.
 Configure repository variable `CAN_UI_BUMP_APP_ID` and secret `CAN_UI_BUMP_APP_PRIVATE_KEY` on
 `JianyueLab-Org/can-ui`; grant that repository Actions read access to the can-ui package.

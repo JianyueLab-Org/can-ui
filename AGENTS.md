@@ -60,10 +60,10 @@ everything else in the `exports` map is Vue, CSS and TypeScript. The CSS uses `@
 and `@custom-variant`, all of which are Tailwind 4.0. Nothing here can tell the difference between
 Astro 6 and 7.
 
-The first cut said `^7.0.0`, which quietly locked out **can-web** — the one site still on Astro 6,
-and the site this whole design system was extracted from. That is the failure mode to watch for: a
+The first cut said `^7.0.0`, which quietly locked out **can-web**, the site this whole design system
+was extracted from (it was on Astro 6 at the time). That is the failure mode to watch for: a
 range copied from `devDependencies` describes the gallery's build, not the package's contract, and
-the six consumers do not upgrade in lockstep. Widen when the exported code genuinely does not care;
+the consumers do not upgrade in lockstep. Widen when the exported code genuinely does not care;
 narrow only when something in `files` actually breaks on the older major.
 
 ## Layout
@@ -294,9 +294,10 @@ Without it SSR tries to `require` a `.vue` file and the page 500s on first rende
 ### Dev port 4327
 
 The ladder is fixed: 4321 can-web, 4322 can-dev, 4323 can-radar, 4324 can-efb, 4325 can-exam,
-4326 can-controller, **4327 can-ui**. (can-exam used to say 4324 as well — can-efb had it first, so
-can-exam moved; its `package.json`, its `PUBLIC_ORIGIN` default and its `.env.example` all say 4325
-now. can-docs is off the ladder entirely on VitePress's 5173.)
+4326 can-controller, **4327 can-ui**, 4328 can-portal, 4329 can-database, 4330 can-va. The next
+free one is 4331. (can-exam used to say 4324 as well — can-efb had it first, so can-exam moved; its
+`package.json`, its `PUBLIC_ORIGIN` default and its `.env.example` all say 4325 now. can-docs is off
+the ladder entirely on VitePress's 5173.)
 
 ### TypeScript stays on 6.x
 
@@ -574,9 +575,10 @@ The App needs repository **Contents: Read and write** and **Pull requests: Read 
 **Metadata: Read-only** is automatic. It needs no Packages, Workflows or organization permissions.
 The App must allow installation on both organizations. Install it with selected-repository access:
 
-- `JianyueLab`: `can-web`.
-- `JianyueLab-Org`: `can-dev`, `can-exam`, `can-radar`, `can-efb`, `can-controller`,
+- `JianyueLab-Org`: `can-web`, `can-dev`, `can-exam`, `can-radar`, `can-efb`, `can-controller`,
   `can-portal`, `can-database`, `can-docs`.
+
+Every consumer is in `JianyueLab-Org`; the App needs no access to `JianyueLab`.
 
 Each matrix job mints an installation token scoped to its one target repository and explicitly
 requests only Contents write and Pull requests write. Checkout does not persist credentials.
