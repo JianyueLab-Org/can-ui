@@ -95,6 +95,60 @@ export const SITE_PAGES: Readonly<Record<SiteKey, readonly NetworkPage[]>> = {
       keywords: ["map", "traffic"],
     },
   ],
+  va: [
+    {
+      key: "home",
+      path: "/",
+      icon: "home",
+      title: {
+        "zh-cn": "我的航司",
+        "zh-tw": "我的航司",
+        "en-us": "My airlines",
+        "ja-jp": "マイ航空会社",
+      },
+      keywords: ["va", "airline"],
+      signedIn: true,
+    },
+    {
+      key: "airlines",
+      path: "/airlines",
+      icon: "buildingOffice",
+      title: {
+        "zh-cn": "航司目录",
+        "zh-tw": "航司目錄",
+        "en-us": "Airline directory",
+        "ja-jp": "航空会社一覧",
+      },
+      keywords: ["va", "airline"],
+      signedIn: true,
+    },
+    {
+      key: "apply",
+      path: "/apply",
+      icon: "pencilSquare",
+      title: {
+        "zh-cn": "申请成立航司",
+        "zh-tw": "申請成立航司",
+        "en-us": "Found an airline",
+        "ja-jp": "航空会社の設立申請",
+      },
+      keywords: ["va", "airline", "apply"],
+      signedIn: true,
+    },
+    {
+      key: "notifications",
+      path: "/notifications",
+      icon: "bell",
+      title: {
+        "zh-cn": "航司通知",
+        "zh-tw": "航司通知",
+        "en-us": "Airline notifications",
+        "ja-jp": "航空会社の通知",
+      },
+      keywords: ["va"],
+      signedIn: true,
+    },
+  ],
   controller: [
     {
       key: "panel",
