@@ -79,7 +79,7 @@ src/
   i18n.ts        createTranslator, createSiteI18n, the chrome's own string keys
   networkLinks.ts the switcher groups and the account links
   nav.ts         NavItem / NavSecondary / Workspace — the shell's data shapes
-  sites.ts       the nine sites, their labels, who may see each, originsFromEnv
+  sites.ts       the ten sites, their labels, who may see each, originsFromEnv
   sitePages.ts   every site's ⌘K pages
   ratings.ts     RATING_INSTRUCTOR · RATING_SUP · RATING_ADMIN · RATING_SHORT
   notifications.ts         kinds, params, paths, row link, icon, badge, relative time
