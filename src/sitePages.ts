@@ -809,18 +809,6 @@ export const SITE_PAGES: Readonly<Record<SiteKey, readonly NetworkPage[]>> = {
       signedIn: true,
     },
     {
-      key: "datasets",
-      path: "/datasets",
-      icon: "documentText",
-      title: {
-        "zh-cn": "数据集",
-        "zh-tw": "資料集", // proposed
-        "en-us": "Datasets", // proposed
-        "ja-jp": "データセット", // proposed
-      },
-      signedIn: true,
-    },
-    {
       key: "export",
       path: "/export",
       icon: "arrowDownTray",
