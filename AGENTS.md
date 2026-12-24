@@ -9,16 +9,9 @@ appends will otherwise turn the link into a regular file and quietly fork the tw
 **can-ui** is the Cerulean Aviation Network design system: one set of tokens, one motion layer and
 one set of Vue primitives, shared by every web component on the network.
 
-It exists because that set already existed **six times**. `can-web`, `can-dev`, `can-radar`,
-`can-exam`, `can-efb` and `can-controller` each carry a `src/components/ui/` directory and a
-~1,220-line `src/styles/globals.css`, and the overlapping files are byte-identical — `BaseButton`,
-`BaseCard`, `BaseBadge`, `AlertBox`, `Icon` and `ThemeLangControls` do not differ by a character
-between can-web, can-controller and can-exam. Six copies that agree today are six copies that
-disagree after the next fix, and the drift is invisible: each site's CI only ever builds its own.
-
-The icon tables had already started: 62 distinct glyph names across the six `icons.ts` files,
-each site having added what its own pages needed. They did not conflict — but only because nobody
-had yet edited one.
+Its consumers are the nine Astro sites — `can-web`, `can-dev`, `can-radar`, `can-exam`, `can-efb`,
+`can-controller`, `can-portal`, `can-database` and `can-va` — and the `can-docs` VitePress theme.
+It replaced six copies of `src/components/ui/` and `src/styles/globals.css`.
 
 ## The adoption contract
 
@@ -61,10 +54,10 @@ and `@custom-variant`, all of which are Tailwind 4.0. Nothing here can tell the 
 Astro 6 and 7.
 
 The first cut said `^7.0.0`, which quietly locked out **can-web**, the site this whole design system
-was extracted from (it was on Astro 6 at the time). That is the failure mode to watch for: a
-range copied from `devDependencies` describes the gallery's build, not the package's contract, and
-the consumers do not upgrade in lockstep. Widen when the exported code genuinely does not care;
-narrow only when something in `files` actually breaks on the older major.
+was extracted from (it was on Astro 6 at the time; every Astro site is on 7 now). That is the
+failure mode to watch for: a range copied from `devDependencies` describes the gallery's build, not
+the package's contract, and the consumers do not upgrade in lockstep. Widen when the exported code
+genuinely does not care; narrow only when something in `files` actually breaks on the older major.
 
 ## Layout
 
@@ -75,7 +68,7 @@ src/
   composables/   useOverlay · usePress · usePreferences · useTheme · useNotifications · haptics
   components/    43 Vue components + ThemeScript.astro + RailScript.astro
   assets/logo/   the identity — 12 official files + 6 generated adaptive ones
-  icons.ts       the union of all six sites' icon tables, plus what the chrome needed
+  icons.ts       the network's one icon table
   i18n.ts        createTranslator, createSiteI18n, the chrome's own string keys
   networkLinks.ts the switcher groups and the account links
   nav.ts         NavItem / NavSecondary / Workspace — the shell's data shapes
@@ -327,10 +320,7 @@ Everything else about them is unchanged from can-web — the layout, the breakpo
 lists. Those were argued about once already; re-deciding them while moving files is how a
 migration becomes a redesign nobody asked for.
 
-**`ThemeLangControls` is the single most duplicated file on the network** — 243 lines, byte for
-byte identical in all six sites. It is also the one nobody would notice drifting, because a
-language menu offering three locales on one site and four on another is only visible to somebody
-who opens both.
+**`ThemeLangControls` exists only here.** No site carries its own copy.
 
 The language menu is a `Popover` (teleported, `fixed`), so no scroll container clips it; `placement` (Popover's `Placement`) sets where it opens — default `bottom-end` inline, `top-end` floating, and CanFrame's rail passes `top-start`.
 
@@ -488,8 +478,8 @@ sites, because nothing type-checks a string that happens to be a URL. It is one 
 **This module carries strings, and that is a deliberate exception to the i18n rule.** Everywhere else
 the site owns the dictionary and can-ui only knows how to read one. These strings name can-ui's
 _peers_: "在线雷达" is not a phrase the radar gets to write differently from the way the exam centre
-writes it, the same way `LANGUAGES` carries each language's endonym instead of asking seven sites to
-spell 日本語. Pushed out, it is nine names × four locales × seven sites — 252 strings kept in step by
+writes it, the same way `LANGUAGES` carries each language's endonym instead of asking every site to
+spell 日本語. Pushed out, it is ten names × four locales in every site, kept in step by
 memory, where the first one to drift is the one nobody notices. What a site says about **itself**
 still belongs to the site.
 
@@ -554,11 +544,11 @@ component; imported from `can-ui` the package name already does that job.
 
 `vXX.YY.ZZ`. `XX` is the year, rolling over in September: September 2026 to August 2027 is `27`.
 `YY` counts from 1; `0` is reserved for pre-release. `ZZ` is the patch. Tags are `v27.1.0`.
-Every site pins the exact version.
+The sites in the bump matrix pin the exact version. can-va is not in the matrix.
 
 Publishing a release runs `.github/workflows/bump-consumers.yml`. It waits until the version is on
 GitHub Packages, then opens `chore: bump can-ui to <version>` (branch `chore/can-ui-<version>`) in
-each of the nine site repos (can-docs included), with the exact pin and an updated `bun.lock`.
+each of the nine repos in its matrix (can-docs included), with the exact pin and an updated `bun.lock`.
 The workflow uses its automatic `GITHUB_TOKEN` with `packages: read` for the registry wait and
 lockfile update. The can-ui package must grant Actions read access to `JianyueLab-Org/can-ui`.
 The update uses Bun **1.4.2** and `bun install --lockfile-only --ignore-scripts`; it installs no
@@ -578,7 +568,7 @@ The App must allow installation on both organizations. Install it with selected-
 - `JianyueLab-Org`: `can-web`, `can-dev`, `can-exam`, `can-radar`, `can-efb`, `can-controller`,
   `can-portal`, `can-database`, `can-docs`.
 
-Every consumer is in `JianyueLab-Org`; the App needs no access to `JianyueLab`.
+Every repo in the matrix is in `JianyueLab-Org`; the App needs no access to `JianyueLab`.
 
 Each matrix job mints an installation token scoped to its one target repository and explicitly
 requests only Contents write and Pull requests write. Checkout does not persist credentials.
@@ -586,8 +576,8 @@ Only checkout, the existing-PR lookup and branch/PR creation receive the App tok
 resolution receives only the read-only workflow token. The App action revokes its token after
 the job. Target repositories need no bump secrets or workflows.
 
-The workflow's matrix is the consumer list; add a new consumer there and to its organization's
-selected App repositories. Missing App configuration or installations blocks bump jobs; the
+The workflow's matrix is the list of repos that get bump PRs; add a new consumer there and to its
+organization's selected App repositories. Missing App configuration or installations blocks bump jobs; the
 workflow has no PAT fallback. This code change does not provision the App or its credentials.
 
 ## Commands
@@ -608,10 +598,11 @@ needed: `astro check` diagnoses `.astro` and `.ts` and _silently ignores `.vue`_
 `tsconfig.vue.json` as well via `scripts/typecheck-vue.mjs`.
 
 `bun test` covers the pure modules: `src/motion/spring.ts`, `src/sites.ts`, `src/sitePages.ts`,
-`src/nav.ts`, `src/i18n.ts`, `src/palette.ts`, `src/frame.ts`,
-`src/rail.ts`, `src/signOut.ts`, `src/checkPages.ts`, `src/popoverPosition.ts`,
+`src/nav.ts`, `src/networkLinks.ts`, `src/i18n.ts`, `src/palette.ts`, `src/frame.ts`,
+`src/frameEntry.ts`, `src/rail.ts`, `src/signOut.ts`, `src/checkPages.ts`, `src/popoverPosition.ts`,
 `src/notifications.ts`, `src/notificationMessages.ts`, `src/notificationPoller.ts`, `src/notFound.ts` and
 `src/composables/useNotifications.ts`. Each can be wrong with nothing on screen looking wrong.
+`src/tokens.test.ts` checks the token values and contrast in `src/styles/tokens.css`.
 `useOverlay` regressions mount Vue components in Happy DOM subprocesses. Their globals and Vue's
 document cache do not leak into other tests. Browser checks still cover layout and native focus.
 Components are also covered by the type gate, the build and the gallery.

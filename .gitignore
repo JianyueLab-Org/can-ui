@@ -5,6 +5,9 @@
 /dist/
 /.astro/
 
+# npm pack
+*.tgz
+
 # misc
 .DS_Store
 *.pem
