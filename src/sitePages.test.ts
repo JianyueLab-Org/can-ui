@@ -73,6 +73,15 @@ describe("SITE_PAGES", () => {
     );
     expect(approval?.minRating).toBe(RATING_SUP);
   });
+
+  test("the virtual airline pages are listed", () => {
+    expect(SITE_PAGES.va.map((p) => p.path)).toEqual([
+      "/",
+      "/airlines",
+      "/apply",
+      "/notifications",
+    ]);
+  });
 });
 
 describe("SITE_PAGES.web", () => {
