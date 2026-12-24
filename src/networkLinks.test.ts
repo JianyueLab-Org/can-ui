@@ -21,7 +21,7 @@ describe("networkGroups", () => {
     });
     expect(keysOf(groups)).toEqual([
       ["public", ["web", "radar", "docs"]],
-      ["flying", ["web:pilots", "efb", "va"]],
+      ["flying", ["web:pilots", "efb"]],
       ["controlling", ["controller", "exam"]],
       ["management", ["portal", "database"]],
       ["developers", ["dev"]],
