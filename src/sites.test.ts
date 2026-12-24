@@ -131,9 +131,18 @@ test("a plain member sees everything except the gated two", () => {
   expect(keys).toContain("web");
   expect(keys).toContain("efb");
   expect(keys).toContain("exam");
-  expect(keys).toContain("va");
   expect(keys).not.toContain("portal");
   expect(keys).not.toContain("database");
+});
+
+test("a hidden site is listed only on itself, at any rating", () => {
+  const member = { locale: "zh-cn", signedIn: true, rating: 12 };
+  expect(keysOf(visibleSites(member))).not.toContain("va");
+  expect(keysOf(visibleSites({ ...member, current: "efb" }))).not.toContain(
+    "va",
+  );
+  expect(keysOf(visibleSites({ ...member, current: "va" }))).toContain("va");
+  expect(siteUrl("va")).toBe("https://va.ceruleanavi.net/");
 });
 
 test("an instructor sees the portal; only ADM sees the data console", () => {

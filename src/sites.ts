@@ -93,6 +93,12 @@ export interface NetworkSite {
   minRating?: number;
   /** Reachable without signing in — decides what an anonymous visitor sees. */
   publicSite?: boolean;
+  /**
+   * Not open to members yet: left out of the menu, footer and ⌘K of every other
+   * site. The site itself still lists it. Its origin, labels and pages stay
+   * registered.
+   */
+  hidden?: boolean;
   /** Top-level pages offered in every other site's ⌘K. See `sitePages.ts`. */
   pages: readonly NetworkPage[];
 }
@@ -151,6 +157,7 @@ export const NETWORK_SITES: readonly NetworkSite[] = [
     icon: "paperAirplane",
     section: "flight",
     pages: SITE_PAGES.va,
+    hidden: true,
   },
   {
     key: "controller",
@@ -612,6 +619,7 @@ export function visibleSites(options: SiteListOptions): ResolvedSite[] {
 
   return NETWORK_SITES.filter((site) => {
     if (excludeCurrent && site.key === current) return false;
+    if (site.hidden && site.key !== current) return false;
     if (site.publicSite) return true;
     if (!signedIn) return false;
     if (site.minRating === undefined) return true;
