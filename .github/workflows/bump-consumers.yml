@@ -117,7 +117,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.2
+          bun-version: 1.4.5
 
       # package.json decides whether there is anything to do. A newer bun can
       # rewrite bun.lock on its own, so the lockfile is not consulted here.

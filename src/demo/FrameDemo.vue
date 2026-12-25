@@ -208,7 +208,6 @@ const messages = {
   openUserMenu: "打开账户菜单",
   siteNavigation: "本站导航",
   sidebar: "侧栏",
-  workspace: { label: "分区" },
   search: {
     label: "快速跳转",
     placeholder: "跳转到…",

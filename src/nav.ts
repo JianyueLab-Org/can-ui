@@ -12,15 +12,6 @@
  */
 
 import type { IconName } from "./icons";
-import type { Translator } from "./i18n";
-import {
-  SITE_BY_KEY,
-  WORKSPACE_SITE_KEYS,
-  siteUrl,
-  type NetworkSite,
-  type SiteKey,
-  type SiteOrigins,
-} from "./sites";
 
 export interface NavChild {
   name: string;
@@ -94,21 +85,6 @@ export interface NavSecondary {
 }
 
 /**
- * A top-level section of the product — pilots, controllers, the exam centre.
- *
- * Rendered as a switcher pinned above the nav, so crossing between sections is
- * one click rather than a trip back to the home page. Labels only, no icons:
- * at three segments a CJK label leaves no room for one.
- */
-export interface Workspace {
-  key: string;
-  name: string;
-  href: string;
-  /** Used by the command palette, which has room for one. */
-  icon: IconName;
-}
-
-/**
  * Whether a link points at the page being viewed.
  *
  * Prefix-aware but not naively so. A link to `/exams` must light on
@@ -136,107 +112,4 @@ export function isCurrentPath(
     return !nextChar || nextChar === "/";
   }
   return false;
-}
-
-/** The three sections. Keys are what `CanFrame`'s `activeWorkspace` compares. */
-export type WorkspaceKey = "pilots" | "controllers" | "exams";
-
-export interface WorkspaceOptions {
-  /**
-   * The site rendering the switcher. Its own section links by path rather
-   * than by origin, so the switcher keeps working on a dev box where that
-   * site is on localhost.
-   */
-  current?: SiteKey;
-  /** Session rating, for `minRating`. A drawing hint, never a guard. */
-  rating?: number;
-  /**
-   * Dev/staging origin overrides — see `siteUrl` in `sites.ts`. Reaches only
-   * the off-main-site entries; the calling site's own entry links by path
-   * regardless, so an override for it would be a no-op.
-   */
-  origins?: SiteOrigins;
-}
-
-interface WorkspaceSpec {
-  key: WorkspaceKey;
-  site: SiteKey;
-  path: string;
-  icon: IconName;
-}
-
-/**
- * Which section each off-main-site switcher entry is.
- *
- * Keyed by site so the list itself comes from `WORKSPACE_SITE_KEYS` — the
- * same constant `NetworkMenu` callers pass as `exclude`, so the switcher and
- * the network menu cannot disagree about which sites the switcher covers. A
- * key added there without a row here drops out of the switcher, and
- * `nav.test.ts` fails on the count.
- */
-const SECTION_BY_SITE: Readonly<Partial<Record<SiteKey, WorkspaceKey>>> = {
-  controller: "controllers",
-  exam: "exams",
-};
-
-function workspaceSpecs(): WorkspaceSpec[] {
-  // The pilot section is a page of the main site, not a site: it points at
-  // `/pilots/`, where the network menu's main-site entry points at `/`.
-  const specs: WorkspaceSpec[] = [
-    { key: "pilots", site: "web", path: "/pilots/", icon: "paperAirplane" },
-  ];
-  for (const site of WORKSPACE_SITE_KEYS) {
-    const key = SECTION_BY_SITE[site];
-    if (!key) continue;
-    specs.push({
-      key,
-      site,
-      path: SITE_BY_KEY[site].path,
-      icon: SITE_BY_KEY[site].icon,
-    });
-  }
-  return specs;
-}
-
-/**
- * Whether a section's site clears its `minRating` hint.
- *
- * A missing rating hides more, not less — the same choice `visibleSites`
- * makes, with the same explicit `typeof`.
- */
-export function workspaceVisible(site: NetworkSite, rating?: number): boolean {
-  if (site.minRating === undefined) return true;
-  return typeof rating === "number" && rating >= site.minRating;
-}
-
-/**
- * The section switcher every `CanFrame layout="tool"` site draws.
- *
- * It replaces four copies — can-web's `lib/workspaces.ts` and the
- * `buildWorkspaces` in can-controller, can-portal and can-database — which had
- * already drifted: can-web sent 考试 to its own `/exams/`, the other three to
- * exam.ceruleanavi.net. The exam centre is one site; the switcher now says so
- * everywhere.
- *
- * `t` is the site's translator over whichever namespace holds
- * `workspace.pilots` / `workspace.controllers` / `workspace.exams`. The names
- * stay in the site's dictionary: they label sections of the product, which is
- * site copy, not the network naming its own components.
- */
-export function buildWorkspaces(
-  t: Translator,
-  options: WorkspaceOptions = {},
-): Workspace[] {
-  const { current, rating, origins } = options;
-  return workspaceSpecs()
-    .filter((spec) => workspaceVisible(SITE_BY_KEY[spec.site], rating))
-    .map((spec) => ({
-      key: spec.key,
-      name: t(`workspace.${spec.key}`),
-      href:
-        spec.site === current
-          ? spec.path
-          : siteUrl(spec.site, spec.path, origins),
-      icon: spec.icon,
-    }));
 }

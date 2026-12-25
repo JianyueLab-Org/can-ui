@@ -42,7 +42,6 @@ import AccountMenu from "./AccountMenu.vue";
 import CommandPalette from "./CommandPalette.vue";
 import Drawer from "./Drawer.vue";
 import FrameSearchButton from "./FrameSearchButton.vue";
-import FrameSidebar from "./FrameSidebar.vue";
 import Icon from "./Icon.vue";
 import Logo from "./Logo.vue";
 import LogoMark from "./LogoMark.vue";
@@ -51,6 +50,7 @@ import NetworkMenu from "./NetworkMenu.vue";
 import NotificationBadge from "./NotificationBadge.vue";
 import NotificationBell from "./NotificationBell.vue";
 import NotificationList from "./NotificationList.vue";
+import SidebarNav from "./SidebarNav.vue";
 import SiteFooter from "./SiteFooter.vue";
 import ThemeLangControls from "./ThemeLangControls.vue";
 import { useNotifications } from "../composables/useNotifications";
@@ -64,13 +64,7 @@ import {
   type FrameUser,
 } from "../frame";
 import { CHROME_MESSAGES, createTranslator } from "../i18n";
-import {
-  isCurrentPath,
-  type NavChild,
-  type NavItem,
-  type NavSecondary,
-  type Workspace,
-} from "../nav";
+import { isCurrentPath, type NavItem } from "../nav";
 import {
   notificationAnnouncement,
   notificationChrome,
@@ -103,16 +97,8 @@ const props = withDefaults(
      * rail link its own icon; a group's children otherwise share the group's.
      */
     rail?: boolean;
-    /** @deprecated Ignored since 27.5.0. Pinned links at the foot of the tool sidebar. */
-    secondary?: NavSecondary;
-    /** @deprecated Ignored since 27.5.0. Section switcher in the tool sidebar. */
-    workspaces?: Workspace[];
-    /** @deprecated Ignored since 27.5.0. */
-    activeWorkspace?: string;
     /** Signed-in member; null when signed out. */
     user?: FrameUser | null;
-    /** @deprecated Ignored since 27.5.0. Links in the account menu, above sign out. */
-    profileItems?: NavChild[];
     /** Signed-out button target. Absent renders no button. */
     signInHref?: string;
     /** `reload` on public sites, `web` (can-web `/`) on gated ones. */
@@ -129,11 +115,7 @@ const props = withDefaults(
     notifications?: boolean;
   }>(),
   {
-    secondary: undefined,
-    workspaces: () => [],
-    activeWorkspace: undefined,
     user: null,
-    profileItems: () => [],
     signInHref: undefined,
     afterSignOut: "reload",
     homeHref: "/",
@@ -195,7 +177,6 @@ const paletteItems = computed<CommandItem[]>(() =>
     rating: rating.value,
     origins: props.origins,
     navigation: props.nav,
-    workspaceLabel: "",
   }),
 );
 function onSelect(item: CommandItem) {
@@ -534,7 +515,6 @@ function railLinkClass(href: string) {
               variant="rail"
               :collapsed="collapsed"
               :user="user"
-              :profile-items="profileItems"
               :locale="locale"
               :after-sign-out="afterSignOut"
               :messages="messages"
@@ -720,7 +700,6 @@ function railLinkClass(href: string) {
               v-if="user"
               variant="rail"
               :user="user"
-              :profile-items="profileItems"
               :locale="locale"
               :after-sign-out="afterSignOut"
               :messages="messages"
@@ -871,7 +850,6 @@ function railLinkClass(href: string) {
             <AccountMenu
               v-if="user"
               :user="user"
-              :profile-items="profileItems"
               :locale="locale"
               :after-sign-out="afterSignOut"
               :messages="messages"
@@ -908,14 +886,13 @@ function railLinkClass(href: string) {
           </a>
         </template>
 
-        <FrameSidebar
-          v-if="layout === 'tool'"
-          :navigation="nav"
-          :pathname="pathname"
-          :workspace-label="t('workspace.label')"
-          tone="sunken"
-          :messages="messages"
-        />
+        <div v-if="layout === 'tool'" class="flex h-full flex-col">
+          <SidebarNav
+            :navigation="nav"
+            :pathname="pathname"
+            :messages="messages"
+          />
+        </div>
         <nav
           v-else
           :aria-label="t('siteNavigation')"
@@ -964,13 +941,13 @@ function railLinkClass(href: string) {
           <div
             class="flex grow flex-col overflow-y-auto border-r border-subtle bg-surface-sunken px-5 py-4"
           >
-            <FrameSidebar
-              :navigation="nav"
-              :pathname="pathname"
-              :workspace-label="t('workspace.label')"
-              tone="surface"
-              :messages="messages"
-            />
+            <div class="flex h-full flex-col">
+              <SidebarNav
+                :navigation="nav"
+                :pathname="pathname"
+                :messages="messages"
+              />
+            </div>
           </div>
         </aside>
 

@@ -15,7 +15,6 @@ import Icon from "./Icon.vue";
 import Popover from "./Popover.vue";
 import { CHROME_MESSAGES, createTranslator } from "../i18n";
 import type { FrameUser } from "../frame";
-import type { NavChild } from "../nav";
 import { signOut, type AfterSignOut } from "../signOut";
 import { accountLinks } from "../networkLinks";
 import type { SiteOrigins } from "../sites";
@@ -23,8 +22,6 @@ import type { SiteOrigins } from "../sites";
 const props = withDefaults(
   defineProps<{
     user: FrameUser;
-    /** @deprecated Ignored since 27.5.0 — the menu's links are the same on every site. */
-    profileItems?: NavChild[];
     /** Active locale code, for the fixed links. */
     locale?: string;
     afterSignOut?: AfterSignOut;
@@ -35,7 +32,6 @@ const props = withDefaults(
     origins?: SiteOrigins;
   }>(),
   {
-    profileItems: () => [],
     locale: "en-us",
     afterSignOut: "reload",
     variant: "bar",

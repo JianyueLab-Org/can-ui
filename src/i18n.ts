@@ -111,9 +111,6 @@ export const CHROME_MESSAGES: Record<string, unknown> = {
     signedInAs: "Signed in as {name} (#{id}).",
     reachable: "Sites you can use",
   },
-  workspace: {
-    label: "Workspace",
-  },
   search: {
     label: "Quick navigation",
     placeholder: "Jump to…",
