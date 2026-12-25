@@ -178,17 +178,12 @@ export {
 
 /* Navigation data shapes, and the two functions every frame shares */
 export {
-  buildWorkspaces,
   isCurrentPath,
   navLeaves,
-  workspaceVisible,
   type NavItem,
   type NavLeaf,
   type NavChild,
   type NavSecondary,
-  type Workspace,
-  type WorkspaceKey,
-  type WorkspaceOptions,
 } from "./nav";
 
 /* The network's map of itself. Unlike everything else here this carries
@@ -198,7 +193,6 @@ export {
   SITE_BY_KEY,
   SITE_LABELS,
   COMMUNITY_LINKS,
-  WORKSPACE_SITE_KEYS,
   RATING_INSTRUCTOR,
   RATING_SUP,
   RATING_ADMIN,

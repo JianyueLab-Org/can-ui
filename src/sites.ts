@@ -235,21 +235,6 @@ export const NETWORK_SITES: readonly NetworkSite[] = [
 ];
 
 /**
- * The three sites the section switcher already covers.
- *
- * A header that draws the switcher passes these to `NetworkMenu` as `exclude`,
- * so the menu is the *complement* of the switcher rather than a second copy of
- * it. Listing a destination twice in one bar does not make it easier to find;
- * it makes the bar longer.
- *
- * **`web` is deliberately not in this list.** The switcher's pilot entry goes to
- * `/pilots` and the menu's entry goes to `/` — the panel and the front door are
- * different destinations, and dropping the second would leave a signed-out
- * visitor on a satellite with no way back to the main site at all.
- */
-export const WORKSPACE_SITE_KEYS: readonly SiteKey[] = ["controller", "exam"];
-
-/**
  * Where the community actually talks, and where the code is.
  *
  * Network-wide constants for the same reason the site names are: they were
@@ -312,7 +297,7 @@ export const SITE_BY_KEY: Readonly<Record<SiteKey, NetworkSite>> =
  *
  * Sites already read their own env-configured origin (`CAN_WEB_ORIGIN`, …)
  * to know their own host on a dev box; `origins` is how they pass that same
- * knowledge into `siteUrl` for a *different* site, so a workspace switcher or
+ * knowledge into `siteUrl` for a *different* site, so a network menu or
  * a site list renders dev-box links instead of production ones. It never
  * changes which sites show — that is still `minRating` and `publicSite` — it
  * only changes where a shown one points.

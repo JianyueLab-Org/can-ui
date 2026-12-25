@@ -71,7 +71,7 @@ src/
   icons.ts       the network's one icon table
   i18n.ts        createTranslator, createSiteI18n, the chrome's own string keys
   networkLinks.ts the switcher groups and the account links
-  nav.ts         NavItem / NavSecondary / Workspace — the shell's data shapes
+  nav.ts         NavItem / NavSecondary — the shell's data shapes
   sites.ts       the ten sites, their labels, who may see each, originsFromEnv
   sitePages.ts   every site's ⌘K pages
   ratings.ts     RATING_INSTRUCTOR · RATING_SUP · RATING_ADMIN · RATING_SHORT
@@ -313,8 +313,8 @@ will have the same four:
 2. **It imported the site's i18n module.** Now `messages` in, `src/i18n.ts` out.
 3. **The brand was `<img src="/logo-full.png">`** — a path only can-web serves. Now a slot,
    defaulting to `<Logo>`, which resolves its own bundled asset.
-4. **The account menu linked to `/pilots/status`**, a route on one of six sites. Now
-   `profileItems`, or the `profileMenu` slot.
+4. **The account menu linked to `/pilots/status`**, a route on one of six sites. Now the
+   `profileMenu` slot.
 
 Everything else about them is unchanged from can-web — the layout, the breakpoints, the class
 lists. Those were argued about once already; re-deciding them while moving files is how a
@@ -365,7 +365,6 @@ Since 27.7.0:
   slot, `ThemeLangControls`, `AccountMenu`.
 - `NetworkMenu` groups the network by audience (`src/networkLinks.ts`): Public, Flying, Controlling, Management, Developers. The trigger names the current page's entry.
 - `AccountMenu` shows the same links on every site (`accountLinks`): Pilot panel, Account, then the `profileMenu` slot, then Sign out.
-- `secondary`, `workspaces`, `activeWorkspace` and `profileItems` are accepted and ignored since 27.5.0. `buildWorkspaces` and `WORKSPACE_SITE_KEYS` stay exported until every site has dropped them.
 - The frame renders `<main id="main-content">`. A site does not render its own.
   The skip link targets it; every layout's `<main>` carries `.focus-ring`, so keyboard focus
   draws base.css's 2px `--color-can` outline inset by 2px, and mouse focus draws none.
@@ -393,7 +392,7 @@ Since 27.7.0:
   without a settings page. can-efb's settings page may keep its own controls. With the bell on,
   the Me tab carries the unread badge and the sheet's first row opens the notification list.
 - `CanFrame` computes `isPhone` only after mount, and ignores ⌘K when `event.defaultPrevented`.
-- `FrameSearchButton` and `FrameSidebar` are `CanFrame` internals, not exported from the barrel.
+- `FrameSearchButton` is a `CanFrame` internal, not exported from the barrel.
 - `@jianyuelab-org/can-ui/frame` (`frameEntry.ts`) exports the frame's pure half with no Vue in
   its import graph, for middleware and endpoints: `FrameLayout`, `FrameUser`, `NoAccessReason`,
   `AfterSignOut`, `SIGN_OUT_PATH`, `signOut`, `signOutDestination`, `RailState`, `RailSetting`,
@@ -408,7 +407,8 @@ Since 27.7.0:
 
 27.2.0 removed `SiteHeader`, `AppShell`, `siteHeader.ts` and `headerNetworkSites`.
 
-`buildWorkspaces` in `src/nav.ts` is deprecated; `CanFrame` no longer renders its output.
+27.12.0 removed the `secondary`, `workspaces`, `activeWorkspace` and `profileItems` frame props,
+`buildWorkspaces`, `workspaceVisible` and `WORKSPACE_SITE_KEYS`.
 
 `.focus-ring` (`src/styles/base.css`) draws the focus outline inside the element. Chrome controls
 inside a clipping or scrolling container carry it.
@@ -490,7 +490,7 @@ than less, with an explicit `typeof` check, because `undefined >= 8` being false
 intent. `src/sites.test.ts` pins both, along with every locale having every label and every icon
 naming a real path — none of which throws when wrong, which is why they are tested.
 
-`siteUrl` (and `visibleSites`/`buildWorkspaces`, which call it) take an optional `origins:
+`siteUrl` (and `visibleSites`, which calls it) take an optional `origins:
 SiteOrigins` — a dev/staging override, since a site running on a dev box already reads its own
 env-configured origin and needs a way to hand it to another site's link. It never decides which
 sites show, only where a shown one points; the registry origin is still the default.

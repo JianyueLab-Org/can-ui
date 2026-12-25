@@ -225,26 +225,10 @@ describe("navCommandItems", () => {
           children: [{ name: "大纲", href: "/syllabus" }],
         },
       ],
-      workspaces: [
-        {
-          key: "pilots",
-          name: "机组",
-          href: "/pilots/",
-          icon: "paperAirplane",
-        },
-      ],
       secondary: { label: "常用", items: [{ name: "名册", href: "/roster" }] },
-      workspaceLabel: "分区",
       group: "主站",
     });
     expect(list).toEqual([
-      {
-        name: "机组",
-        href: "/pilots/",
-        icon: "paperAirplane",
-        section: "分区",
-        group: "主站",
-      },
       { name: "总览", href: "/", icon: "home", group: "主站" },
       {
         name: "大纲",
@@ -271,7 +255,6 @@ describe("framePaletteItems", () => {
       locale: "zh-cn",
       signedIn: false,
       navigation: [{ name: "排行榜", href: "/leaderboard", icon: "chartBar" }],
-      workspaceLabel: "分区",
     });
     expect(list[0]).toEqual({
       name: "排行榜",
@@ -294,7 +277,6 @@ describe("framePaletteItems", () => {
           icon: "mapPin",
         },
       ],
-      workspaceLabel: "分区",
     });
     expect(
       list.filter((item) => item.href === "https://radar.ceruleanavi.net/"),
@@ -310,15 +292,6 @@ describe("trailing-slash paths", () => {
       locale: "zh-cn",
       signedIn: false,
       navigation: [{ name: "机组", href: "/pilots/", icon: "paperAirplane" }],
-      workspaces: [
-        {
-          key: "pilots",
-          name: "机组",
-          href: "/pilots/",
-          icon: "paperAirplane",
-        },
-      ],
-      workspaceLabel: "分区",
     });
     expect(list.filter((item) => item.href === "/pilots/")).toHaveLength(1);
   });

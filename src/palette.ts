@@ -10,12 +10,7 @@
  */
 import type { IconName } from "./icons";
 import { LOCALES } from "./i18n";
-import {
-  navLeaves,
-  type NavItem,
-  type NavSecondary,
-  type Workspace,
-} from "./nav";
+import { navLeaves, type NavItem, type NavSecondary } from "./nav";
 import {
   SITE_BY_KEY,
   siteLabel,
@@ -111,17 +106,14 @@ export function filterCommands(
 
 export interface NavCommandInput {
   navigation: readonly NavItem[];
-  workspaces?: readonly Workspace[];
   secondary?: NavSecondary;
-  /** Section label on workspace entries. */
-  workspaceLabel: string;
   /** Heading for every item. */
   group?: string;
 }
 
 /**
- * The site's own nav as palette items: workspaces, nav items and their
- * children, then the pinned secondary links. `#` placeholders are skipped.
+ * The site's own nav as palette items: nav items and their children, then
+ * the pinned secondary links. `#` placeholders are skipped.
  */
 export function navCommandItems(input: NavCommandInput): CommandItem[] {
   const items: CommandItem[] = [];
@@ -130,14 +122,6 @@ export function navCommandItems(input: NavCommandInput): CommandItem[] {
     items.push(input.group ? { ...item, group: input.group } : item);
   };
 
-  for (const workspace of input.workspaces ?? []) {
-    push({
-      name: workspace.name,
-      href: workspace.href,
-      icon: workspace.icon,
-      section: input.workspaceLabel,
-    });
-  }
   for (const leaf of navLeaves(input.navigation)) {
     push({
       name: leaf.name,
